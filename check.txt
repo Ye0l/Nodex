@@ -1,0 +1,52 @@
+﻿Loading svelte-check in workspace: d:\workspace\Nodex
+Getting Svelte diagnostics...
+
+d:\workspace\Nodex\[32msrc\lib\components\Canvas.svelte[39m:91:1
+[33mWarn[39m: `<div>` with a pointerdown, pointermove, pointerup, pointercancel or dblclick handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+[36m
+[35m<div
+	class="canvas-container"
+	onpointerdown={handlePointerDown}
+	onpointermove={handlePointerMove}
+	onpointerup={handlePointerUp}
+	onpointercancel={handlePointerUp}
+	onwheel={handleWheel}
+	ondblclick={handleDoubleClick}
+	style="--pan-x: {panX}; --pan-y: {panY}; --scale: {scale};"
+>
+	<div
+		class="canvas-content"
+		style="transform: translate({panX}px, {panY}px) scale({scale});"
+	>
+		{@render children?.()}
+	</div>
+</div>[36m[39m
+
+d:\workspace\Nodex\[32msrc\lib\components\Canvas.svelte[39m:28:3
+[31mError[39m: 'e.currentTarget' is possibly 'null'. (ts)
+[36m
+		[35me.currentTarget[36m.setPointerCapture(e.pointerId);
+		isDragging = true;[39m
+
+d:\workspace\Nodex\[32msrc\lib\components\Canvas.svelte[39m:28:19
+[31mError[39m: Property 'setPointerCapture' does not exist on type 'EventTarget'. (ts)
+[36m
+		e.currentTarget.[35msetPointerCapture[36m(e.pointerId);
+		isDragging = true;[39m
+
+d:\workspace\Nodex\[32msrc\lib\components\Canvas.svelte[39m:43:3
+[31mError[39m: 'e.currentTarget' is possibly 'null'. (ts)
+[36m		isDragging = false;
+		[35me.currentTarget[36m.releasePointerCapture(e.pointerId);
+	}[39m
+
+d:\workspace\Nodex\[32msrc\lib\components\Canvas.svelte[39m:43:19
+[31mError[39m: Property 'releasePointerCapture' does not exist on type 'EventTarget'. (ts)
+[36m		isDragging = false;
+		e.currentTarget.[35mreleasePointerCapture[36m(e.pointerId);
+	}[39m
+
+====================================
+[31msvelte-check found 4 errors and 1 warning in 1 file
+[39m

@@ -1,42 +1,35 @@
-# sv
+# Nodex (Node-based Markdown/Memo Tool)
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+노드 형태의 뷰스트럭처를 이용한 무한 캔버스 메모 프로그램입니다. 자유로운 환경에서 메모 카드를 여러 곳에 배치하고 살펴볼 수 있습니다.
 
-## Creating a project
+## 주요 기능 (v2.0)
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **무한 캔버스**: 100% 뷰포트를 사용하여 캔버스 환경을 제공합니다. 마우스 좌클릭 및 드래그, 스크롤을 이용해 줌/패닝이 가능합니다.
+- **멀티 스페이스 & 클라우드 동기화**: 좌측 사이드바를 통해 여러 종류의 캔버스를 만들고 관리할 수 있습니다. 내부의 모든 노드와 위치 값은 PostgreSQL DB에 실시간 저장됩니다.
+- **노트 생성 (상시 하단 바 & 더블클릭)**: 빈 화면 어느 곳이든 더블클릭하여 위치를 지정해 작성하거나, 하단 고정 입력창에서 `Ctrl+Enter`를 눌러 빠른 노트를 생성할 수 있습니다.
+- **마크다운 렌더링 & SVG 연결선**: 작성된 내용은 모두 마크다운 포맷팅으로 자동 렌더링 됩니다. `[[대상 텍스트]]` 형태를 입력하면 일치하는 내용을 포함한 다른 노드와 시각적인 연결선이 화면에 나타납니다.
+- **도움말 패널**: 화면 우측 하단의 `?` 아이콘을 클릭하여 언제든지 조작법과 패치 노트를 확인 가능.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## 패치 및 업데이트 내역
 
-To recreate this project with the same configuration:
+**[v2.0 릴리즈 항목 (현재 버전)]**
+- (NEW) PostgreSQL 데이터베이스 연동으로 상태 및 공간 영구 보존
+- (NEW) 하단 고정 상시 텍스트 입력창 및 좌측 스페이스 전환 사이드바 추가
+- (NEW) 마크다운 파싱 엔진 도입, `[[ ]]` 구문 기반 노드 간 관계 선분 연결 추가
+- (NEW) 노드 정렬(Grid-layout 기반) 버튼 추가 및 NodeEditor 텍스트 오버플로우 버그 픽스
+- (UPDATE) User Rule을 기반으로 인앱 도움말 메뉴 구조 및 README.md 갱신
 
-```sh
-# recreate this project
-npx sv create --template minimal --types ts --install npm nodex
-```
+## 빌드 및 실행
 
-## Developing
+프로젝트가 SvelteKit으로 구성되어 있습니다. `npm`을 이용해 종속성을 설치하고 로컬 개발 서버를 구동하십시오.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+```bash
+# 종속성 모듈 설치
+npm install
 
-```sh
+# 로컬 테스트 서버 구동 (기본 포트 http://localhost:5173)
 npm run dev
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
+# 프로덕션 빌드
 npm run build
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
